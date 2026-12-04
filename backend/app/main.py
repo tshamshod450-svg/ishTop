@@ -1,0 +1,35 @@
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from app.config import settings
+from app.database import get_db
+
+app = FastAPI(
+    title=f"{settings.PROJECT_NAME} API",
+    description="Online ish topish platformasi",
+    version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/")
+def root() -> dict:
+    return {"message": "IshTop API ishlayapti"}
+
+
+@app.get("/health")
+def health(db: Session = Depends(get_db)) -> dict:
+    try:
+        db.execute(text("SELECT 1"))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Maʼlumotlar bazasiga ulanib boʻlmadi")
+    return {"status": "ok", "database": "connected"}
