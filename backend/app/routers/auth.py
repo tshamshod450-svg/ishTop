@@ -5,8 +5,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.deps import get_current_user, require_roles
-from app.models import User, UserRole
+from app.deps import get_current_user
+from app.models import User
 from app.schemas import RegisterRequest, Token, UserOut
 from app.security import DUMMY_HASH, create_access_token, hash_password, verify_password
 
@@ -66,7 +66,3 @@ def me(current_user: User = Depends(get_current_user)):
     return current_user
 
 
-@router.get("/admin-ping")
-def admin_ping(_: User = Depends(require_roles(UserRole.admin))):
-    """VAQTINCHALIK: rol ruxsatlarini sinash uchun. 5-bosqichda haqiqiy admin API bilan almashtiriladi."""
-    return {"message": "Siz adminsiz"}
