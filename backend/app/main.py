@@ -5,12 +5,12 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import get_db
-from app.routers import auth
+from app.routers import auth, companies, resumes, vacancies
 
 app = FastAPI(
     title=f"{settings.PROJECT_NAME} API",
     description="Online ish topish platformasi",
-    version="0.3.0",
+    version="0.4.0",
 )
 
 app.add_middleware(
@@ -22,6 +22,9 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(resumes.router)
+app.include_router(companies.router)
+app.include_router(vacancies.router)
 
 
 @app.get("/")
